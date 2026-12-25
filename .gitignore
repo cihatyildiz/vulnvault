@@ -1,0 +1,30 @@
+node_modules/
+.next/
+out/
+build/
+
+# Client-confidential data. Never commit.
+data/
+.env
+.env.local
+.env*.local
+!.env.example
+
+# Test + tooling output. ui-audit holds screenshots of real findings — on an engagement
+# those are client-confidential images, so it must never be committed.
+coverage/
+playwright-report/
+test-results/
+ui-audit/
+.vitest/
+
+# Claude Code local state. A shared .claude/settings.json may be committed deliberately;
+# these two never should.
+.claude/settings.local.json
+.claude/.cc-writes/
+
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
+npm-debug.log*
+next-env.d.ts

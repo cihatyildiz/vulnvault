@@ -1,0 +1,15 @@
+# Normalise to LF in the repository; check out as LF everywhere. The shell entrypoint
+# runs inside a Linux container and CRLF would break its shebang on a Windows checkout.
+* text=auto eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+
+# Binary evidence and build assets — never diff or normalise.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.ico binary
+*.woff binary
+*.woff2 binary

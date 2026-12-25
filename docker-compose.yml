@@ -1,0 +1,75 @@
+name: vulnvault
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: vulnvault-postgres
+    restart: unless-stopped
+    # Loopback-only publish. This volume holds client-confidential assessment data;
+    # it must never be reachable from the LAN. The port is published (rather than kept
+    # internal) so host-side tooling — `npm run db:studio`, the test suite — can reach it.
+    ports:
+      - "127.0.0.1:${VULNVAULT_DB_PORT:-55432}:5432"
+    environment:
+      POSTGRES_USER: vulnvault
+      POSTGRES_PASSWORD: vulnvault_local_only
+      POSTGRES_DB: vulnvault
+      # locale=C keeps text ordering byte-deterministic across machines, so report
+      # finding order is reproducible regardless of the host's system locale.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vulnvault -d vulnvault"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+    container_name: vulnvault-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Service name, not localhost — the database is a separate container.
+      DATABASE_URL: postgresql://vulnvault:vulnvault_local_only@postgres:5432/vulnvault
+      UPLOADS_DIR: /app/data/uploads
+      # Puppeteer loads the preview from inside this container, so loopback is correct
+      # here and non-loopback fetches during export stay blocked.
+      APP_BASE_URL: http://127.0.0.1:3000
+      ASSESSOR_NAME: ${ASSESSOR_NAME:-local}
+      NODE_ENV: production
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+      # Set to "true" for a one-off destructive reseed on boot.
+      VULNVAULT_SEED_ON_START: ${VULNVAULT_SEED_ON_START:-false}
+    ports:
+      # Host side is pinned to loopback; this is what keeps the app off the network.
+      - "127.0.0.1:${VULNVAULT_PORT:-3000}:3000"
+    volumes:
+      # Evidence lives on the host so it survives `docker compose down` and can be
+      # placed on an encrypted volume.
+      - ./data:/app/data
+    # Chromium's own sandbox needs user-namespace privileges inside a container. Granting
+    # SYS_ADMIN keeps that sandbox enabled while rendering report HTML that contains
+    # attacker-supplied strings. The alternative — passing --no-sandbox — would remove a
+    # real boundary rather than a nominal one, so it is not used.
+    cap_add:
+      - SYS_ADMIN
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+volumes:
+  pgdata:
+    name: vulnvault-pgdata

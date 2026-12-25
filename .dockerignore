@@ -1,0 +1,27 @@
+.git
+.gitignore
+node_modules
+.next
+out
+build
+
+# Screenshots of real findings from the UI audit, and README images.
+ui-audit
+docs/screenshots
+
+# Client-confidential data stays on the host and is bind-mounted in.
+data
+
+# Host-only env files; the container gets its configuration from compose.
+.env
+.env.local
+.env*.local
+
+coverage
+playwright-report
+test-results
+.vitest
+*.log
+npm-debug.log*
+.DS_Store
+.claude
