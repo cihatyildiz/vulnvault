@@ -64,8 +64,9 @@ export function markdownToPlainText(markdown: string, maxLength = 4000): string 
  * Escapes a value interpolated into generated Markdown — finding titles, asset names,
  * control IDs, captions.
  *
- * Three things are neutralised:
+ * Four things are neutralised:
  *
+ * - backslashes, which would otherwise cancel the escapes below;
  * - `|` and newlines, which would otherwise break out of a table row;
  * - `{{…}}`, which Confluence and Jira evaluate as a live macro on paste, so a finding
  *   title is not a code-execution vector in the destination wiki;
@@ -76,6 +77,8 @@ export function markdownToPlainText(markdown: string, maxLength = 4000): string 
  */
 export function markdownTableCell(value: string): string {
   return value
+    // First, or it would double the backslashes added by the replacements below.
+    .replace(/\\/g, '\\\\')
     .replace(/\r?\n/g, ' ')
     .replace(/\|/g, '\\|')
     .replace(/\{\{/g, '\\{\\{')

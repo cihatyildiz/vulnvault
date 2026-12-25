@@ -95,7 +95,8 @@ export function scoreCvss(vector: string | null | undefined): CvssResult | null 
   } catch (error) {
     // Logged rather than silently swallowed: a scoring regression would otherwise show
     // up only as findings quietly losing their CVSS data.
-    console.warn(`[severity] could not score CVSS vector ${JSON.stringify(trimmed)}:`, error);
+    // The vector is an argument, not part of the format string, so a `%s` in it stays text.
+    console.warn('[severity] could not score CVSS vector %s:', JSON.stringify(trimmed), error);
     return null;
   }
 }
