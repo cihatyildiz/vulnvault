@@ -1,7 +1,11 @@
+<p align="center">
+  <img src="docs/screenshots/banner.png" alt="VulnVault: keep your findings in order. Make pentest and bug bounty reports on your own computer.">
+</p>
+
 <h1 align="center">VulnVault</h1>
 
 <p align="center">
-  Track manual security assessments and produce client-ready reports, entirely on your own machine.
+  Track pentest and bug bounty findings and produce client-ready reports, entirely on your own machine.
 </p>
 
 <p align="center">
@@ -26,6 +30,9 @@
 - **Knowledge base** of reusable write-ups with `{{variable}}` placeholders.
 - **Reports** in PDF, DOCX and Markdown, with editable layouts and a cover logo.
 - **Engagement lifecycle** from scoping to retest, with retention dates and purge.
+- **Useful for bug bounty hunters**: keep evidence, CVSS scores and reusable write-ups
+  together, then adapt the Markdown export for your submission. There is no submission to
+  bounty platforms and no payout tracking.
 - **Local by design**: your data stays in a Postgres volume and a folder on disk. No
   accounts, no telemetry, no outbound calls from report export.
 
