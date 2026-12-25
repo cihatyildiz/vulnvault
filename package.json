@@ -78,7 +78,7 @@
     "@types/react-dom": "19.3.0",
     "dotenv": "17.4.2",
     "drizzle-kit": "0.31.11",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "jsdom": "31.3.0",
     "tailwindcss": "4.3.5",
