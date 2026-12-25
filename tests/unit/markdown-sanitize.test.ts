@@ -126,4 +126,10 @@ describe('markdown helpers', () => {
     expect(escaped).toContain('\\{\\{');
     expect(escaped).toContain('\\[link\\]');
   });
+
+  it('escapes backslashes, so a value cannot undo the escaping that follows', () => {
+    // Without this, `\|` became `\\|`: a literal backslash followed by a live cell break.
+    expect(markdownTableCell(String.raw`a\|b`)).toBe(String.raw`a\\\|b`);
+    expect(markdownTableCell(String.raw`C:\temp`)).toBe(String.raw`C:\\temp`);
+  });
 });

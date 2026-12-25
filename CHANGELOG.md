@@ -6,6 +6,7 @@ Notable changes are listed here. Versions follow [Semantic Versioning](https://s
 
 First open-source release in preparation.
 
+- Fixed: a backslash in a title could break a table in the Markdown export
 - Projects covering several assessment disciplines, with per-discipline finding attributes
 - CVSS v3.1 and v4.0 with a guided calculator
 - Knowledge base with template variables
