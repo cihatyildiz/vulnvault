@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/screenshots/banner.png" alt="VulnVault: keep your findings in order. Make pentest and bug bounty reports on your own computer.">
+</p>
+
 <h1 align="center">VulnVault</h1>
 
 <p align="center">
